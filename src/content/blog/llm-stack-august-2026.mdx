@@ -1,17 +1,17 @@
 ---
 title: Which LLMs I use as of August 2026
-description: My current model and provider mix after Fable and GPT-5.6 — rejections, Hermes for memory, my own proxy for routing, subscription multipliers, and the RTX 3090 plan.
+description: "My current model and provider mix after Fable and GPT-5.6: rejections, Hermes for memory, my own proxy for routing, subscription multipliers, and the RTX 3090 plan."
 date: 2026-08-04T12:18:53+02:00
 updated: 2026-08-10T23:33:47+02:00
 ---
 
-The frontier moved again. **Fable** and **GPT-5.6** shipped, and with them came a familiar pattern: more requests start getting rejected & flagged. Rate limits, capacity gates, silent denials — whatever the mechanism, it is frustrating enough that I have been rebalancing the stack.
+The frontier moved again. **Fable** and **GPT-5.6** shipped, and with them came a familiar pattern: more requests start getting rejected & flagged. Rate limits, capacity gates, silent denials, whatever the mechanism, it is frustrating enough that I have been rebalancing the stack.
 
-As of August 2026, my stack is reliability-first: **Grok 4.5** is the frontier intelligence pick when I want more peak reasoning — not the always-on path.
+As of August 2026, my stack is reliability-first: **Grok 4.5** is the frontier intelligence pick when I want more peak reasoning, not the always-on path.
 
 ## Hermes + my own proxy
 
-I mostly run through **[Hermes Agent](https://hermes-agent.nousresearch.com)** for persistent memory and long-lived threads. Hermes is the agent runtime — sessions, memory, tools.
+I mostly run through **[Hermes Agent](https://hermes-agent.nousresearch.com)** for persistent memory and long-lived threads. Hermes is the agent runtime: sessions, memory, tools.
 
 Routing sits in **my own proxy**. Hermes talks to that proxy; the proxy fans out to providers and models depending on the job: coding agents, research, bulk extraction, or chat that needs to survive across days.
 
@@ -24,7 +24,7 @@ That split matters. Memory and continuity stay with Hermes; capability, price, a
 | Frontier intelligence | **Grok 4.5** | Peak reasoning when I want the smarter pass |
 | High-volume / cheap bulk | **DeepSeek-V4-Flash-0731** | Credits stretch farthest; huge request volume |
 | Strong coding volume | **GLM-5.2** | Solid multiplier on subscription tiers |
-| Backup / failover | **GPT-5.6 Luna** | Quality when capacity allows — not the always-on path |
+| Backup / failover | **GPT-5.6 Luna** | Quality when capacity allows, not the always-on path |
 
 ## Subscription plans & models (where I buy tokens)
 
@@ -34,11 +34,11 @@ Multiplier here means **approximate list-price value ÷ price paid**. Higher is 
 
 ### Where to start
 
-1. **[OpenCode Go](https://opencode.ai/go?ref=9CC7E9ETGT)** — $10/mo ($5 first month). The first plan to get: cheapest entry, generous limits, and one of the three providers with **ZDR (Zero Data Retention)**.
-2. **[Command Code GOAT](https://commandcode.ai/pricing)** — $10/mo with **$70 in credits → ~7× value**. Best low-cost subscription in the market right now.
-3. **[Cursor Pro+](https://cursor.com/pricing)** — $60/mo. For daily agent users; the strongest **Grok** access through Cursor's Models pool.
+1. **[OpenCode Go](https://opencode.ai/go?ref=9CC7E9ETGT)**: $10/mo ($5 first month). The first plan to get: cheapest entry, generous limits, and one of the three providers with **ZDR (Zero Data Retention)**.
+2. **[Command Code GOAT](https://commandcode.ai/pricing)**: $10/mo with **$70 in credits → ~7× value**. Best low-cost subscription in the market right now.
+3. **[Cursor Pro+](https://cursor.com/pricing)**: $60/mo. For daily agent users; the strongest **Grok** access through Cursor's Models pool.
 
-These three are the providers that support **ZDR (Zero Data Retention)** and still come with value multiples or bonuses — so they're the plans I'd take before anything else.
+These three are the providers that support **ZDR (Zero Data Retention)** and still come with value multiples or bonuses, so they're the plans I'd take before anything else.
 
 | Model | Command Code Go ($1) | Command Code GOAT ($10) | OpenCode Go ($10) | Cursor Pro+ ($60) |
 | --- | --- | --- | --- | --- |

@@ -165,7 +165,7 @@ test("blog navigation, search, theme persistence, and client cleanup work", asyn
 		"Keep the client boundary small",
 	);
 	await expect(page.locator("#nd-toc")).toContainText(
-		"Subsection H — end of scroll test",
+		"Subsection H end of scroll test",
 	);
 	await expect(page.locator("article")).toContainText(
 		"Fin. If you can read this line after a long scroll",
