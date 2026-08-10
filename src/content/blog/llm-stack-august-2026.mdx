@@ -1,6 +1,6 @@
 ---
 title: Which LLMs I use as of August 2026
-description: "My current model and provider mix after Fable and GPT-5.6: rejections, Hermes for memory, my own proxy for routing, subscription multipliers, and the RTX 3090 plan."
+description: "My current model and provider mix after Fable and GPT-5.6: rejections, Hermes for memory, my own proxy for routing, subscription plans with ZDR, and the RTX 3090 plan."
 date: 2026-08-04T12:18:53+02:00
 updated: 2026-08-10T23:33:47+02:00
 ---
@@ -28,42 +28,48 @@ That split matters. Memory and continuity stay with Hermes; capability, price, a
 
 ## Subscription plans & models (where I buy tokens)
 
-I stick to **subscription plans** rather than pure pay-per-token. Subscriptions are usually subsidized: the list-price value of the tokens you get is higher than what you pay, so costs stay lower than metering every million tokens at rack rate. Current pricing: [OpenCode Go](https://opencode.ai/go?ref=9CC7E9ETGT), [Command Code](https://commandcode.ai/pricing), [Cursor](https://cursor.com/pricing).
-
-Multiplier here means **approximate list-price value ÷ price paid**. Higher is better bang-for-buck on that plan.
+I stick to **subscription plans** rather than pure pay-per-token. Subscriptions are usually subsidized: the list-price value of the tokens you get often exceeds what you pay, which keeps my costs lower than paying per million tokens.
 
 ### Where to start
 
-1. **[OpenCode Go](https://opencode.ai/go?ref=9CC7E9ETGT)**: $10/mo ($5 first month). The first plan to get: cheapest entry, generous limits, and one of the three providers with **ZDR (Zero Data Retention)**.
-2. **[Command Code GOAT](https://commandcode.ai/pricing)**: $10/mo with **$70 in credits → ~7× value**. Best low-cost subscription in the market right now.
-3. **[Cursor Pro+](https://cursor.com/pricing)**: $60/mo. For daily agent users; the strongest **Grok** access through Cursor's Models pool.
+1. **[OpenCode Go](https://opencode.ai/go?ref=9CC7E9ETGT)**: $10/mo ($5 first month).[^1] The first plan to get: cheapest entry, generous limits, and one of the three providers with **ZDR (Zero Data Retention)**.[^2]
+2. **[Command Code GOAT](https://commandcode.ai/pricing)**: $10/mo with **$70 in credits → ~7× value**.[^3] Best low-cost subscription in the market right now.[^6]
+3. **[Cursor Pro+](https://cursor.com/pricing)**: $60/mo.[^4] For daily agent users; the strongest **Grok** access through Cursor's Models pool.[^5]
 
-These three are the providers that support **ZDR (Zero Data Retention)** and still come with value multiples or bonuses, so they're the plans I'd take before anything else.
+These three are the providers that support **ZDR (Zero Data Retention)** and still come with value multiples or bonuses, so they're the plans I'd take before anything else.[^2][^5][^6]
 
 | Model | Command Code Go ($1) | Command Code GOAT ($10) | OpenCode Go ($10) | Cursor Pro+ ($60) |
 | --- | --- | --- | --- | --- |
-| **GLM-5.2** | Value $10 · 10× | Value $70 · 7× | Value ~$25–30 · ~2.5–3× · ~4,300 req/mo (typ. 700 in + 52,000 cached + 150 out) | Limited |
-| **GPT-5.6 Luna** | Value $20 · 20× (95% off) | Value $70 · 7× | Value ~$25–35 · ~2.5–3.5× · ~10,250 req/mo (typ. 1,000 in + 50,000 cached + 220 out) | Value ~$70 · ~1.2× |
-| **DeepSeek-V4-Flash-0731** | Value $10 · 10× · credits stretch farthest | Value $60 · 6× | Value ~$50–55 · ~5–5.5× · ~158,150 req/mo · ~31,650 / 5h | Limited |
-| **Grok 4.5** | ❌ Not available | Available (GOAT model pool) | Value ~$15 · 1.5× · ~600 req/mo (typ. 1,100 in + 71,500 cached + 220 out) | Value very high · high multiplier (Cursor Models pool) · 100M+ tokens possible |
+| **GLM-5.2** | Value $10 · 10× | Value ~$70 · ~7× · ~75K req/mo | 3,200 req/5h | Limited |
+| **GPT-5.6 Luna** | Value $10+ · 10×+ (heavy discounts) | Value ~$70 · ~7× | 4,100 req/5h | Value ~$70 · ~1.2× |
+| **DeepSeek-V4-Flash-0731** | Value $10 · 10× · credits stretch farthest | Value ~$60 · ~6× | 63,300 req/5h | Limited |
+| **Grok 4.5** | Value $10 · 10× | Value high · 7× | 120 req/5h | Value very high · high multiplier (Cursor Models pool) · 100M+ tokens possible |
 
 ### Quick pairing suggestions
 
-- **Command Code (Go / GOAT)** → GLM-5.2 when you need it
+- **Command Code Go** → DeepSeek-V4-Flash-0731
+- **Command Code GOAT** → GLM-5.2
 - **OpenCode Go** → GPT-5.6 Luna
 - **Cursor Pro+** → Grok 4.5
 
 ## Next week: local workhorse on an RTX 3090
 
-Cloud is flexible until it isn’t. Starting next week I plan to stand up the **RTX 3090** for local inference of **Qwen 3.8 27B**. The bet is simple: a 24/7 workhorse that is financially feasible and reliable enough.
+Cloud is flexible until it isn't. Starting next week I plan to stand up the **RTX 3090** for local inference of **Qwen 3.8 27B**. The bet is simple: a 24/7 workhorse that is financially feasible and reliable enough that rejections stop being a daily tax.
 
-If that holds, Hermes keeps the memory and threads; the proxy can point heavy jobs at the 3090 as the always-on backend for long-running, high-volume, “just keep working” work. Cloud models stay in the mix for peak quality and for tasks that still need a frontier edge.
+If that holds, Hermes keeps the memory and threads; the proxy can point heavy jobs at the 3090 as the always-on backend for long-running, high-volume, "just keep working" work. Cloud models stay in the mix for peak quality and for tasks that still need a frontier edge.
 
 ## Practical takeaway
 
-1. **Route, don’t marry a single API.** Hermes for memory and threads; my proxy for multi-provider routing so threads stay alive when one vendor flakes.
+1. **Route, don't marry a single API.** Hermes for memory and threads; my proxy for multi-provider routing so threads stay alive when one vendor flakes.
 2. **Optimize for rejects as much as for quality.** Pick reliability first; Grok 4.5 is for frontier intelligence, not volume.
-3. **Buy tokens where the multiplier matches the model.** GLM-5.2 on Command Code when you need it; Grok on Cursor’s model pool; GPT-5.6 on OpenCode Go when you need it.
-4. **Local is the reliability floor.** Qwen 3.8 27B on a 3090 is the next step toward a stack that does not depend on someone else’s capacity queue.
+3. **Buy tokens where the multiplier matches the model.** GLM-5.2 on Command Code when you need it; Grok on Cursor's model pool; GPT-5.6 on OpenCode Go when you need it.
+4. **Local is the reliability floor.** Qwen 3.8 27B on a 3090 is the next step toward a stack that does not depend on someone else's capacity queue.
 
-I’ll update this as the 3090 path lands.
+I'll update this as the 3090 path lands.
+
+[^1]: OpenCode Go pricing: $5 first month, then $10/month. See [opencode.ai/docs/go](https://opencode.ai/docs/go) and [opencode.ai/go](https://opencode.ai/go?ref=9CC7E9ETGT).
+[^2]: OpenCode Go privacy: model training not used, data retention 30 days (0 days for several models). See the "Privacy" section of [opencode.ai/docs/go](https://opencode.ai/docs/go).
+[^3]: Command Code GOAT: $10/month + processing fee, $70 in credits included, up to ~$100 usage with deals, ~75K requests. See [commandcode.ai/pricing](https://commandcode.ai/pricing).
+[^4]: Cursor Pro+: $60/month (USD), recommended for daily agent users. See [cursor.com/pricing](https://cursor.com/pricing).
+[^5]: Cursor Privacy Mode: we will not train on your data; technical controls + contractual requirements with model providers. See [cursor.com/security](https://cursor.com/security).
+[^6]: Command Code zero data retention option. See [commandcode.ai/privacy](https://commandcode.ai/privacy).
